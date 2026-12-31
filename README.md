@@ -298,18 +298,448 @@ Output:
 39: end while
 40: return the test data set for all target paths
 ```
-## 6. Quick Start
+## 6. Framework Implementation
+
+### 6.1 Implementation Overview
+
+The proposed TLM_PSO framework is implemented in Python using `mpi4py` for inter-process communication. The framework implementation is integrated into the corresponding `TLM_PSO.py` scripts under the `experiments/` directory.
+
+For example, the complete experimental implementation for Program P1 can be accessed through the following link:
+
+- [TLM_PSO.py — Implementation for Program P1](experiments/P1_tests/test_unit_1/RQ1/TLM_PSO.py)
+
+The implementation consists of three main components: the overall TLM_PSO framework, inner-level cooperative optimization, and outer-level co-evolution.
+
+Section 5 presents the algorithmic descriptions of the proposed method. This section provides implementation-oriented pseudocode that illustrates the organization of the Python functions, particle swarm operations, and MPI communication mechanisms.
+
+The correspondence between the proposed algorithms and their principal implementation components is summarized below.
+
+| Algorithm | Functionality | Corresponding Python Functions and Classes |
+|---|---|---|
+| Algorithm 1 | Overall framework and experimental execution | `main()`, `run_single_experiment()` |
+| Algorithm 1 | Path similarity calculation and path pairing | `calculate_similarity()`, `precompute_pairing_relationships()` |
+| Algorithm 2 | Subprocess swarm optimization | `PSO`, `PSO.updateParticles()` |
+| Algorithm 2 | Cooperative swarm optimization | `PSO5D`, `PSO5D.updateParticles()` |
+| Algorithm 2 | Local particle selection | `PSO.getTopParticles()` |
+| Algorithm 2 | Particle combination and swarm initialization | `PSO5D.initializeSwarmFromLocalPSO()` |
+| Algorithm 2 | MPI path execution and fitness evaluation | `PSO5D.generateMPIPaths()`, `PSO5D.calculateFitnessBasedOnPaths()` |
+| Algorithm 2 | Particle feedback and replacement | `PSO5D.getTopParticlesForFeedback()`, `PSO.incorporateFeedbackParticles()` |
+| Algorithm 3 | Information exchange between aggregated path pairs | `PSO.updateParticles()`, `PSO5D.updateParticles()` |
+| Algorithm 3 | Particle migration between divergent path pairs | `PSO.updateParticles()`, `PSO5D.updateParticles()` |
+| Algorithm 3 | Termination notification | `notifyPartnerOfGlobalTermination()` |
+
+The following descriptions use Program P1 as an example to illustrate the implementation of the proposed framework.
+
+### 6.2 Implementation of the Overall TLM_PSO Framework
+
+The overall framework is primarily implemented in `main()` and `run_single_experiment()`.
+
+The `main()` function initializes the MPI environment, determines path-pair relationships, manages experimental repetitions, and collects experimental results. The `run_single_experiment()` function coordinates the optimization of multiple target paths through MPI process groups.
+
+Each target path is assigned an MPI process group consisting of one cooperative process and three subprocesses.
+
+| Group Rank | Swarm | Input Variables | Python Class |
+|---|---|---|---|
+| 0 | Cooperative swarm | `(x, y, z, w, m)` | `PSO5D` |
+| 1 | Subprocess swarm 1 | `(x, y, z)` | `PSO` |
+| 2 | Subprocess swarm 2 | `(y, z, w)` | `PSO` |
+| 3 | Subprocess swarm 3 | `(z, w, m)` | `PSO` |
+
+**Implementation-oriented pseudocode of Algorithm 1**
+
+```text
+Algorithm 1: Overall Implementation of TLM_PSO
+
+Input:
+    targetPathsSets       Set of target mutation-based paths
+    MAX_ITERATIONS        Maximum number of iterations
+    procs_per_group       Number of processes per group
+    PSO parameters
+
+Output:
+    Generated test data and experimental results
+
+01: Initialize the MPI environment
+02: comm ← MPI.COMM_WORLD
+03: rank ← comm.Get_rank()
+04: size ← comm.Get_size()
+05: procs_per_group ← 4
+
+06: if rank = 0 then
+07:     Calculate path and subpath similarities
+08:     pairing_info ← precompute_pairing_relationships(...)
+09:     Determine aggregated and divergent path pairs
+10: end if
+
+11: Broadcast pairing_info using comm.bcast()
+
+12: for each experimental execution do
+13:     Call run_single_experiment(...)
+14:     Initialize experimental and communication states
+
+15:     path_set_index ← rank // procs_per_group
+16:     group_rank ← rank mod procs_per_group
+17:     Create the corresponding MPI communicator group_comm
+
+18:     Retrieve the target path and partner information
+
+19:     if group_rank = 0 then
+20:         Initialize the cooperative swarm using PSO5D
+21:     else
+22:         Initialize the subprocess swarm using PSO
+23:         Assign the corresponding target subpath
+24:     end if
+
+25:     Initialize iteration and solution_found
+
+26:     while the termination condition is not satisfied do
+27:         if the inner-level cooperation condition is met then
+28:             Perform the cooperative phase in Algorithm 2
+29:         else
+30:             Each subprocess swarm executes
+                PSO.updateParticles()
+31:         end if
+
+32:         Perform outer-level information transfer within
+            the particle update operations according to
+            Algorithm 3 when applicable
+
+33:         Check the full-path coverage condition
+34:         Synchronize the processes using group_comm.Barrier()
+35:         Update the iteration counter
+36:     end while
+
+37:     Notify the corresponding partner processes
+38:     Collect the best position and fitness value
+39:     Record execution time, iterations, and evaluations
+40:     Return the experimental results
+41: end for
+
+42: Collect the results from all participating process groups
+43: Export the results using save_all_results_to_excel(...)
+44: return the generated test data and experimental results
+```
+
+The aggregated and divergent path-pair relationships are determined before the optimization process. The resulting partner information is distributed to the corresponding MPI processes and subsequently used during outer-level co-evolution.
+
+### 6.3 Implementation of Inner-Level Cooperative PSO
+
+The inner-level cooperative optimization is implemented through the interaction between the `PSO` and `PSO5D` classes.
+
+The subprocess swarms independently optimize their process-relevant input variables. After a specified number of local evolution iterations, high-fitness particles are transmitted to the cooperative swarm through MPI communication.
+
+The cooperative swarm combines the received partial solutions into complete candidate test inputs and performs optimization in the complete input space. High-fitness particles are subsequently projected onto the corresponding subprocess input spaces and transmitted back to the subprocess swarms.
+
+**Implementation-oriented pseudocode of Algorithm 2**
+
+```text
+Algorithm 2: Inner-Level Cooperative PSO Implementation
+
+Input:
+    global_target_paths    Target path of the process group
+    pso_local              Subprocess swarm
+    pso_global             Cooperative swarm
+    group_comm             Intra-group MPI communicator
+    λ                      Local evolution interval
+    φ                      Cooperative evolution interval
+    α                      Number of selected local particles
+    β                      Number of feedback particles
+
+Output:
+    Updated particle swarms and candidate test data
+
+01: After λ local evolution iterations:
+
+02: if group_rank ∈ {1, 2, 3} then
+03:     top_particles ← pso_local.getTopParticles(top_n=α)
+04:     Extract particle positions and fitness values
+05:     group_comm.send(top_particles,
+                        dest=0, tag=100+group_rank)
+06:     Suspend local evolution and wait for cooperation
+07: end if
+
+08: if group_rank = 0 then
+09:     P1 ← group_comm.recv(source=1, tag=101)
+10:     P2 ← group_comm.recv(source=2, tag=102)
+11:     P3 ← group_comm.recv(source=3, tag=103)
+
+12:     Call pso_global.initializeSwarmFromLocalPSO(
+            P1, P2, P3)
+
+13:     Combine the received local particle positions
+        into complete candidate input vectors
+
+14:     Construct the cooperative swarm using the
+        combined candidates and retained particles
+15: end if
+
+16: for global_step = 1 to φ do
+17:     if group_rank = 0 then
+18:         Call pso_global.updateParticles(
+                global_target_paths)
+
+19:         During the particle update:
+20:             Update particle velocities and positions
+21:             Execute generateMPIPaths(position)
+22:             Obtain the execution paths of all processes
+23:             Evaluate calculateFitnessBasedOnPaths(...)
+24:             Update personal and global best positions
+
+25:         if gBestFitness = OPTIMAL_FITNESS then
+26:             solution_found ← True
+27:         end if
+
+28:         Send solution_found to all subprocesses
+            using MPI tag 999
+
+29:     else
+30:         for each cooperative particle do
+31:             Receive the process-relevant input variables
+                using MPI tags 1, 2, and 3
+
+32:             if group_rank = 1 then
+33:                 path ← mutation_process1(x, y, z)
+34:                 group_comm.send(path, dest=0, tag=11)
+
+35:             else if group_rank = 2 then
+36:                 path ← mutation_process2(y, z, w)
+37:                 group_comm.send(path, dest=0, tag=21)
+
+38:             else if group_rank = 3 then
+39:                 path ← mutation_process3(z, w, m)
+40:                 group_comm.send(path, dest=0, tag=31)
+41:             end if
+42:         end for
+
+43:         solution_found ← group_comm.recv(
+                source=0, tag=999)
+44:     end if
+
+45:     if solution_found or the iteration limit is reached then
+46:         Terminate the cooperative evolution
+47:         break
+48:     end if
+
+49:     Synchronize the participating processes
+50: end for
+
+51: if the termination condition is not satisfied then
+52:     if group_rank = 0 then
+53:         feedback ← pso_global.getTopParticlesForFeedback(
+                top_n=β)
+
+54:         Project the selected particles onto the
+            corresponding subprocess input spaces
+
+55:         group_comm.send(feedback[0], dest=1, tag=201)
+56:         group_comm.send(feedback[1], dest=2, tag=202)
+57:         group_comm.send(feedback[2], dest=3, tag=203)
+
+58:     else
+59:         feedback_particles ← group_comm.recv(
+                source=0, tag=200+group_rank)
+
+60:         Call pso_local.incorporateFeedbackParticles(
+                feedback_particles)
+
+61:         Randomly replace selected local particles
+62:         Re-evaluate the updated particles
+63:         Resume local evolution
+64:     end if
+65: end if
+
+66: return the updated swarms and candidate test data
+```
+
+The main MPI message tags used for inner-level cooperation are summarized below.
+
+| MPI Tag | Communication Direction | Description |
+|---|---|---|
+| `101`, `102`, `103` | Subprocesses → Cooperative process | Transmission of high-fitness local particles |
+| `1`, `2`, `3` | Cooperative process → Subprocesses | Transmission of candidate input variables |
+| `11`, `21`, `31` | Subprocesses → Cooperative process | Transmission of executed subpaths |
+| `201`, `202`, `203` | Cooperative process → Subprocesses | Transmission of feedback particles |
+| `999` | Cooperative process → Subprocesses | Notification of the target-path coverage status |
+
+### 6.4 Implementation of Outer-Level Co-Evolutionary PSO
+
+The outer-level co-evolutionary strategy is integrated into the `updateParticles()` methods of both the `PSO` and `PSO5D` classes.
+
+The partner relationships are obtained from `precompute_pairing_relationships()`. Each participating swarm maintains the corresponding partner information and exchanges particles through the global MPI communicator.
+
+Two information-transfer strategies are employed:
+
+- **Aggregated path pairs:** High-fitness particles are exchanged to guide particle evolution and reuse useful search information.
+- **Divergent path pairs:** Low-fitness particles are migrated and re-evaluated under the receiving swarm's objective function to improve population diversity.
+
+The information-transfer decision parameter `k_tp` determines whether cooperative information is introduced into the particle velocity update.
+
+**Implementation-oriented pseudocode of Algorithm 3**
+
+```text
+Algorithm 3: Outer-Level Co-Evolutionary PSO Implementation
+
+Input:
+    swarm                 Current particle swarm
+    global_comm           Global MPI communicator
+    high_partner_rank     Aggregated-path partner rank
+    low_partner_rank      Divergent-path partner rank
+    high_similarity       Similarity of aggregated paths
+    COMM_FREQUENCY        Information-exchange frequency
+    MIGRATION_FREQUENCY   Particle-migration frequency
+    θ                     Particle-migration ratio
+    μ                     Information-transfer parameter
+
+Output:
+    Updated particle swarm and best solution
+
+01: During each call to updateParticles():
+
+02: Update the swarm evolution counter
+03: Initialize the current-generation best fitness
+
+04: // Information reception for aggregated path pairs
+
+05: if high_partner_rank is available then
+06:     while global_comm.Iprobe(
+            source=high_partner_rank, tag=high_tag) do
+
+07:         partner_data ← global_comm.recv(
+                source=high_partner_rank, tag=high_tag)
+
+08:         if partner_data indicates termination then
+09:             Mark the partner as finished
+10:             Clear the corresponding cooperative information
+11:         else
+12:             Re-evaluate the received particle using
+                the current target path or subpath
+
+13:             Update the retained elite information
+                according to the local fitness value
+14:         end if
+15:     end while
+16: end if
+
+17: // Information-transfer decision
+
+18: k_tp ← high_similarity / μ
+19: rand ← random value in [0, 1]
+
+20: if cooperative information is available and rand ≤ k_tp then
+21:     Select a cooperative particle C
+22:     use_high_partner ← True
+23: else
+24:     use_high_partner ← False
+25: end if
+
+26: // Particle velocity and position updates
+
+27: for each particle in swarm do
+28:     for each dimension d do
+29:         Generate random coefficients r1 and r2
+
+30:         V[d] ← w × V[d]
+                   + c1 × r1 × (pBest[d] - X[d])
+                   + c2 × r2 × (gBest[d] - X[d])
+
+31:         if use_high_partner then
+32:             Generate a random coefficient r3
+33:             V[d] ← V[d] + c3 × r3 × (C[d] - X[d])
+34:         end if
+
+35:         Apply velocity boundary constraints
+36:         X[d] ← X[d] + V[d]
+37:         Apply input-domain boundary constraints
+38:     end for
+
+39:     if the current swarm is a subprocess swarm then
+40:         Evaluate calculateFitnessBasedOnPath(...)
+41:     else
+42:         Obtain execution paths using generateMPIPaths(...)
+43:         Evaluate calculateFitnessBasedOnPaths(...)
+44:     end if
+
+45:     Update pBest and gBest
+46:     Update the current-generation best particle
+47: end for
+
+48: // Information transmission for aggregated path pairs
+
+49: if the aggregated partner is active and
+        the information-exchange condition is met then
+
+50:     Select high-fitness particle information
+51:     request ← global_comm.isend(
+            selected_data, dest=high_partner_rank, tag=high_tag)
+52:     request.Wait()
+53: end if
+
+54: // Particle migration for divergent path pairs
+
+55: if the divergent partner is active and
+        the migration condition is met then
+
+56:     Sort particles in ascending order of fitness
+57:     num_migrate ← floor(SWARM_SIZE × θ)
+58:     Select num_migrate low-fitness particles
+
+59:     request ← global_comm.isend(
+            migration_candidates,
+            dest=low_partner_rank, tag=low_tag)
+60:     request.Wait()
+61: end if
+
+62: if the divergent partner is active and
+        global_comm.Iprobe(
+            source=low_partner_rank, tag=low_tag) then
+
+63:     incoming_candidates ← global_comm.recv(
+            source=low_partner_rank, tag=low_tag)
+
+64:     Identify low-fitness particles in the current swarm
+
+65:     for each received candidate do
+66:         Re-evaluate the candidate using the
+            receiving swarm's objective function
+
+67:         if the candidate has better fitness than
+                the corresponding local particle then
+
+68:             Replace the local particle
+69:             Update its position and fitness
+70:             Update pBest and gBest when applicable
+71:         end if
+72:     end for
+73: end if
+
+74: return the updated swarm and best solution
+```
+
+The MPI message tags used for outer-level particle exchange are summarized below.
+
+| MPI Tag | Swarm Type | Description |
+|---|---|---|
+| `100` | Subprocess swarm | High-fitness particle exchange between aggregated subpaths |
+| `300` | Cooperative swarm | High-fitness particle exchange between aggregated full paths |
+| `400` | Subprocess swarm | Low-fitness particle migration between divergent subpaths |
+| `600` | Cooperative swarm | Low-fitness particle migration between divergent full paths |
+
+The outer-level information-transfer operations are performed within the particle update methods. The `Iprobe()` operation checks whether an incoming message is available, `recv()` receives the corresponding particle information, and `isend()` initiates message transmission.
+
+Through these operations, the proposed framework coordinates inner-level optimization within each target path and outer-level co-evolution among different target paths.
+
+## 7. Quick Start
 
 The repository contains the TLM_PSO implementations for six MPI benchmark programs. Each experimental script performs 25 executions, including 5 warm-up executions and 20 formal independent runs, and automatically exports the statistical results.
 
-### 6.1 Clone the Repository
+### 7.1 Clone the Repository
 
 ```bash
 git clone https://github.com/Gao12024952/TLM-PSO-MPI.git
 cd TLM-PSO-MPI
 ```
 
-### 6.2 Install Dependencies
+### 7.2 Install Dependencies
 
 Install the required Python packages using:
 
@@ -323,7 +753,7 @@ An MPI runtime must also be installed before executing the programs. The MPI env
 mpiexec --version
 ```
 
-### 6.3 Run an Experiment
+### 7.3 Run an Experiment
 
 For example, run the RQ1 experiment for Program P1 using:
 
@@ -337,7 +767,7 @@ Number of MPI processes = Number of target paths × 4
 
 Each target path is assigned four MPI processes, including one main process and three subprocesses. Therefore, when one target path is executed, -n 4 should be used. When multiple target paths are executed concurrently, the value following -n should be adjusted according to the total number of target paths.
 
-### 6.5 Experimental Results
+### 7.4 Experimental Results
 
 The experimental results are automatically saved in the `experimental_results/` directory. The generated files include:
 
@@ -348,7 +778,7 @@ The experimental results are automatically saved in the `experimental_results/` 
 
 The first five executions are treated as warm-up runs and are excluded from the final statistical results.
 
-## 7. Repository Structure
+## 8. Repository Structure
 
 ```text
 TLM-PSO-MPI/
@@ -387,7 +817,7 @@ TLM-PSO-MPI/
 ├── README.md
 └── requirements.txt
 ```
-## 8. Comparative Experiments
+## 9. Comparative Experiments
 
 The `experiments/` directory contains the scripts used for the baseline comparisons and ablation studies corresponding to RQ1–RQ3. The scripts are organized according to the benchmark program, test unit, and research question.
 
@@ -402,11 +832,11 @@ The `experiments/` directory contains the scripts used for the baseline comparis
 | RQ3 | `TLM_PSO-noKtp.py` | Removes the information-transfer decision parameter `k_tp` while retaining the other components of TLM_PSO. Cooperative information is therefore adopted without dynamic decision control, allowing the effect of `k_tp` on stability and convergence to be evaluated. |
 | RQ3 | `TLM_PSO-sd.py` | Retains similarity-based path pairing and the divergent-path-pair cooperative strategy, while removing the aggregated-path-pair cooperative strategy. It evaluates the contribution of heterogeneous particle migration to population diversity and global search ability. |
 
-## 9. License
+## 10. License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-## 10. Acknowledgments and Provenance of Experiment Subjects
+## 11. Acknowledgments and Provenance of Experiment Subjects
 
 The six experiment subjects (P1–P6) used in this replication package were independently developed for the experimental evaluation. Their application scenarios, representative variables, and system decomposition were inspired by related publications and open-source software frameworks. We express our sincere gratitude to the original authors and development teams for their contributions. The detailed provenance is as follows:
 
