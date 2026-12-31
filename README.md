@@ -551,16 +551,6 @@ Output:
 66: return the updated swarms and candidate test data
 ```
 
-The main MPI message tags used for inner-level cooperation are summarized below.
-
-| MPI Tag | Communication Direction | Description |
-|---|---|---|
-| `101`, `102`, `103` | Subprocesses → Cooperative process | Transmission of high-fitness local particles |
-| `1`, `2`, `3` | Cooperative process → Subprocesses | Transmission of candidate input variables |
-| `11`, `21`, `31` | Subprocesses → Cooperative process | Transmission of executed subpaths |
-| `201`, `202`, `203` | Cooperative process → Subprocesses | Transmission of feedback particles |
-| `999` | Cooperative process → Subprocesses | Notification of the target-path coverage status |
-
 ### 6.4 Implementation of Outer-Level Co-Evolutionary PSO
 
 The outer-level co-evolutionary strategy is integrated into the `updateParticles()` methods of both the `PSO` and `PSO5D` classes.
@@ -714,17 +704,6 @@ Output:
 
 74: return the updated swarm and best solution
 ```
-
-The MPI message tags used for outer-level particle exchange are summarized below.
-
-| MPI Tag | Swarm Type | Description |
-|---|---|---|
-| `100` | Subprocess swarm | High-fitness particle exchange between aggregated subpaths |
-| `300` | Cooperative swarm | High-fitness particle exchange between aggregated full paths |
-| `400` | Subprocess swarm | Low-fitness particle migration between divergent subpaths |
-| `600` | Cooperative swarm | Low-fitness particle migration between divergent full paths |
-
-The outer-level information-transfer operations are performed within the particle update methods. The `Iprobe()` operation checks whether an incoming message is available, `recv()` receives the corresponding particle information, and `isend()` initiates message transmission.
 
 Through these operations, the proposed framework coordinates inner-level optimization within each target path and outer-level co-evolution among different target paths.
 
