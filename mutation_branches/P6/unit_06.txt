@@ -1,0 +1,295 @@
+rank = 0
+
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != (((x*12) ** 2 + y) / (z + 1) > w * m / 4):
+            path.append(1)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != (((x+700) ** 2 + y) / (z + 1) > w * m / 4):
+            path.append(2)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y*5500) / (z + 1) > w * m / 4):
+            path.append(3)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y) / (z + 1) > w * m / 705):
+            path.append(4)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y)*180 / (z + 1) > w * m / 4):
+            path.append(5)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y) / (z + 1)+6000 > w * m / 4):
+            path.append(6)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y) / (z + 1) > (w-74) * m / 4):
+            path.append(7)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y) / (z + 1) > w * (m-300) / 4):
+            path.append(8)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y) / (z + 1) > w * 4 / 4):
+            path.append(9)
+        if ((x ** 2 + y) / (z + 1) > w * m / 4) != ((x ** 2 + y) / (z + 1) > 0.5 * m / 4):
+            path.append(10)
+
+        if (x ** 2 + y) / (z + 1) > w * m / 4:
+            type_code = 'A1'
+
+        if (x * y / z > (w + m) ** 2 - 100) != (x*3000 * y / z > (w + m) ** 2 - 100):
+            path.append(11)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * (y+200000) / z > (w + m) ** 2 - 100):
+            path.append(12)
+        if (x * y / z > (w + m) ** 2 - 100) != ((x+200000) * y / z > (w + m) ** 2 - 100):
+            path.append(13)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / 0.05 > (w + m) ** 2 - 100):
+            path.append(14)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / z > (w + m) ** 2 - 200000):
+            path.append(15)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / z > (w + m) ** 0.9 - 100):
+            path.append(16)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / z > ((w + m)/30) ** 2 - 100):
+            path.append(17)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / z > (w + m) * 0.5 - 100):
+            path.append(18)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / z > ((w + m)%120) ** 2 - 100):
+            path.append(19)
+        if (x * y / z > (w + m) ** 2 - 100) != (x * y / z > (w + m) * w/200 - 100):
+            path.append(20)
+
+        if x * y / z > (w + m) ** 2 - 100:
+            type_code = 'A2'
+
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > w*92 / m) :
+            path.append(21)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > 6800 / m):
+            path.append(22)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > w / 5):
+            path.append(23)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > z*85 / m):
+            path.append(24)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (1 + 10) > w / m):
+            path.append(25)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % ((z+10)/95) > w / m):
+            path.append(26)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > x*120 / m):
+            path.append(27)
+        if ((x + y * 2) % (z + 10) > w / m) != (9000*(x + y * 2) % (z + 10) > m*5 / m):
+            path.append(28)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > y*80 / m):
+            path.append(29)
+        if ((x + y * 2) % (z + 10) > w / m) != ((x + y * 2) % (z + 10) > w / (w/15)):
+            path.append(30)
+
+        if (x + y * 2) % (z + 10) > w / m:
+            type_code = 'A3'
+
+rank = 1
+
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3*1.8 / 50 > y * z + x * 5) :
+            path.append(1)
+        if (x ** 3 / 50 > y * z + x * 5) != ((x+18) ** 3 / 50 > y * z + x * 5) :
+            path.append(2)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3.12 / 50 > y * z + x * 5) :
+            path.append(3)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 28 > y * z + x * 5) :
+            path.append(4)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 50 > y/2 * z + x * 5) :
+            path.append(5)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 50 > y * (z-50) + x * 5) :
+            path.append(6)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 50 > (y-30) * z + x * 5) :
+            path.append(7)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 50 > y * z + (x-600) * 5) :
+            path.append(8)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 50 > y * 90 + x * 5) :
+            path.append(9)
+        if (x ** 3 / 50 > y * z + x * 5) != (x ** 3 / 50 > 90 * z + x * 5) :
+            path.append(10)
+
+        if x ** 3 / 50 > y * z + x * 5:
+            type_code = 'B1'
+
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x*1.5 * y) ** 2 / 1000 < z ** 2):
+            path.append(11)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * y) ** 2.1 / 1000 < z ** 2):
+            path.append(12)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * y) ** 2 / 500 < z ** 2):
+            path.append(13)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * (y+40)) ** 2 / 1000 < z ** 2):
+            path.append(14)
+        if ((x * y) ** 2 / 1000 < z ** 2) != (((x+20) * y) ** 2 / 1000 < z ** 2):
+            path.append(15)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * 95) ** 2 / 1000 < z ** 2):
+            path.append(16)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((50 * y) ** 2 / 1000 < z ** 2):
+            path.append(17)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * y) * 8000 / 1000 < z ** 2):
+            path.append(18)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * y) ** 2 / 1000 < z * 65.8 ):
+            path.append(19)
+        if ((x * y) ** 2 / 1000 < z ** 2) != ((x * y) ** 2 / 1000 < z * (z-100)):
+            path.append(20)
+
+        if (x * y) ** 2 / 1000 < z ** 2:
+            type_code = 'B2'
+
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x*1.6 / (y + z) > (x + y) / (z * 2 + 1)) :
+            path.append(21)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != ((x+30) / (y + z) > (x + y) / (z * 2 + 1)):
+            path.append(22)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y/10 + z) > (x + y) / (z * 2 + 1)):
+            path.append(23)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z/2) > (x + y) / (z * 2 + 1)):
+            path.append(24)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z) > (x/2 + y) / (z * 2 + 1)):
+            path.append(25)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z) > (x + y/3) / (z * 2 + 1)):
+            path.append(26)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z) > (x + y) / (z * 3 + 1)):
+            path.append(27)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z) > (x + y) / (z * 2 + 100)):
+            path.append(28)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z) > (x + y) / (20 * 2 + 1)):
+            path.append(29)
+        if (x / (y + z) > (x + y) / (z * 2 + 1)) != (x / (y + z) > (5 + y) / (z * 2 + 1)):
+            path.append(30)
+
+        if x / (y + z) > (x + y) / (z * 2 + 1):
+            type_code = 'B3'
+
+rank = 2
+
+        if (y ** 2 / (z * w + 1) > z + 20) != (y * 2800 / (z * w + 1) > z + 20):
+            path.append(1)
+        if (y ** 2 / (z * w + 1) > z + 20) != ((y+500) ** 2 / (z * w + 1) > z + 20):
+            path.append(2)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y ** 2.6 / (z * w + 1) > z + 20):
+            path.append(3)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y ** 2 / (z/40 * w + 1) > z + 20):
+            path.append(4)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y ** 2 / (z * w + 1) > z - 50):
+            path.append(5)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y ** 2 / (z * 2 + 1) > z + 20):
+            path.append(6)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y ** 2 / (3 * w + 1) > z + 20):
+            path.append(7)
+        if (y ** 2 / (z * w + 1) > z + 20) != (500 ** 2 / (z * w + 1) > z + 20):
+            path.append(8)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y ** 2 / (z * w + 1) > -z/14 + 20):
+            path.append(9)
+        if (y ** 2 / (z * w + 1) > z + 20) != (y * z * 1.5 / (z + w + 1) > z + 20):
+            path.append(10)
+
+        if y ** 2 / (z * w + 1) > z + 20:
+            type_code = 'C1'
+
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 2 / 100 < z * 4.2):
+            path.append(11)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w / 2) ** 2 / 100 < z / 2):
+            path.append(12)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 2 / 900 < z / 2):
+            path.append(13)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 2 / 100 - 800 < z / 2):
+            path.append(14)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 2 / 100 < (z+1500) / 2):
+            path.append(15)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 2 / 100 < 1800 / 2):
+            path.append(16)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 2 / 100 < 20*y / 2):
+            path.append(17)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + w * 3) ** 1.6 / 100 < z / 2):
+            path.append(18)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + 15 * 3) ** 2 / 100 < z / 2):
+            path.append(19)
+        if ((y + w * 3) ** 2 / 100 < z / 2) != ((y + (w-70) * 3) ** 2 / 100 < z / 2):
+            path.append(20)
+
+        if (y + w * 3) ** 2 / 100 < z / 2:
+            type_code = 'C2'
+
+        if (y * w ** 2 > (z ** 2 - y) * 10) != ((y+50) * w ** 2 > (z ** 2 - y) * 10):
+            path.append(21)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * (w+80) ** 2 > (z ** 2 - y) * 10):
+            path.append(22)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * w ** 2.8 > (z ** 2 - y) * 10):
+            path.append(23)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (80 * w ** 2 > (z ** 2 - y) * 10):
+            path.append(24)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * 68 ** 2 > (z ** 2 - y) * 10):
+            path.append(25)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * w * 50 > (z ** 2 - y) * 10):
+            path.append(26)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * w * (w+80) > (z ** 2 - y) * 10):
+            path.append(27)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * w ** 2 > (z ** 2 - y) * 5):
+            path.append(28)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * w ** 2 > (z ** 2 - y*800) * 10):
+            path.append(29)
+        if (y * w ** 2 > (z ** 2 - y) * 10) != (y * w ** 2 > (z * 2 - y) * 10):
+            path.append(30)
+
+        if y * w ** 2 > (z ** 2 - y) * 10:
+            type_code = 'C3'
+
+rank = 3
+
+        if ((z / w) ** 3 > m * 10 + z) !=  ((z*6 / w) ** 3 > m * 10 + z):
+            path.append(1)
+        if ((z / w) ** 3 > m * 10 + z) != (((z+1100) / w) ** 3 > m * 10 + z):
+            path.append(2)
+        if ((z / w) ** 3 > m * 10 + z) != ((1200 / w) ** 3 > m * 10 + z):
+            path.append(3)
+        if ((z / w) ** 3 > m * 10 + z) != ((z /12.2) ** 3 > m * 10 + z):
+            path.append(4)
+        if ((z / w) ** 3 > m * 10 + z) != ((z / w) ** 8 > m * 10 + z):
+            path.append(5)
+        if ((z / w) ** 3 > m * 10 + z) != ((z / w) ** 3 > m * 10 - z*25):
+            path.append(6)
+        if ((z / w) ** 3 > m * 10 + z) != ((z / w) ** 3 > (z-60) * 10 + z):
+            path.append(7)
+        if ((z / w) ** 3 > m * 10 + z) != ((z / w) ** 2*30 > 2 * 10 + z):
+            path.append(8)
+        if ((z / w) ** 3 > m * 10 + z) != ((z / w) ** 3 > (m-300) * 10 + z):
+            path.append(9)
+        if ((z / w) ** 3 > m * 10 + z) != ((z / w) ** 3 > (z-50) * 10 + z):
+            path.append(10)
+
+        if (z / w) ** 3 > m * 10 + z:
+            type_code = 'D1'
+
+        if (w * m % (z + 1) < (w + m) / 5) != (w/4 * m % (z + 1) < (w + m) / 5):
+            path.append(11)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * (m-120) % (z + 1) < (w + m) / 5):
+            path.append(12)
+        if (w * m % (z + 1) < (w + m) / 5) != ((w-80) * m % (z + 1) < (w + m) / 5):
+            path.append(13)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * 2 % (z + 1) < (w + m) / 5):
+            path.append(14)
+        if (w * m % (z + 1) < (w + m) / 5) != (2 * m % (z + 1) < (w + m) / 5):
+            path.append(15)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * m % (z + 1) < (w + m) / 1.5):
+            path.append(16)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * m % (z + 1) < (w*8 + m) / 5):
+            path.append(17)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * m % (z + 1) < (w + m*4) / 5):
+            path.append(18)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * m % (z + 1) < (w + 600) / 5):
+            path.append(19)
+        if (w * m % (z + 1) < (w + m) / 5) != (w * m % (z + 1) < (800 + m) / 5):
+            path.append(20)
+
+        if w * m % (z + 1) < (w + m) / 5:
+            type_code = 'D2'
+
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2.6 + w ** 2 > (m ** 2 - z * w) * 3) :
+            path.append(21)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 3 > (m ** 2 - z * w) * 3):
+            path.append(22)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + 800 ** 2 > (m ** 2 - z * w) * 3):
+            path.append(23)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (800 ** 2 + w ** 2 > (m ** 2 - z * w) * 3):
+            path.append(24)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 2 > (m ** 2 - z * w) * 0.2):
+            path.append(25)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 2 > (m ** 2 - z * w * 12) * 3):
+            path.append(26)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 2 > (m ** 1.7 - z * w) * 3):
+            path.append(27)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 2 > (m * 60 - z * w) * 3):
+            path.append(28)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 2 > (m ** 2 - z * 1000) * 3):
+            path.append(29)
+        if (z ** 2 + w ** 2 > (m ** 2 - z * w) * 3) != (z ** 2 + w ** 2 > (m ** 2 - 2000 * w) * 3):
+            path.append(30)
+
+        if z ** 2 + w ** 2 > (m ** 2 - z * w) * 3:
+            type_code = 'D3'
