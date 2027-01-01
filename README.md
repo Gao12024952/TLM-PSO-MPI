@@ -91,6 +91,18 @@ The mutation branches are organized by subject program, test
 unit, and MPI process rank. Each mutation branch contains the
 original predicate, the corresponding mutated predicate, and
 its local branch identifier.
+
+### 2.6 Per-Path Experimental Results
+
+The complete per-path execution time and iteration counts
+of TLM_PSO and PSO for all 392 target paths across six MPI
+programs are available in the
+[per_path_results](per_path_results/) directory.
+
+The experimental results are organized by subject program,
+test unit, and algorithm. Each Excel file contains the original
+results of 20 experimental runs for each target path.
+
 ## 3. Framework Overview
 
 The following figures illustrate the construction of the program under test, the overall workflow of the proposed method, and the two-layer co-evolutionary mechanism.
