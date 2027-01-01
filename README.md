@@ -80,7 +80,17 @@ The process-relevant variable subsets are:
 - **Aggregated path pairs:** exchange high-fitness particles.
 - **Divergent path pairs:** migrate low-fitness particles.
 - **Received particles:** re-evaluated using the receiving target path.
+- 
+### 2.5 Mutation Branches
 
+The mutation branch instrumentation for the six MPI programs
+(P1–P6) is publicly available in the
+[mutation_branches](mutation_branches/) directory.
+
+The mutation branches are organized by subject program, test
+unit, and MPI process rank. Each mutation branch contains the
+original predicate, the corresponding mutated predicate, and
+its local branch identifier.
 ## 3. Framework Overview
 
 The following figures illustrate the construction of the program under test, the overall workflow of the proposed method, and the two-layer co-evolutionary mechanism.
